@@ -17,6 +17,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 #### Changed
 
+- Publication titles wrap onto up to three lines instead of being cut off, which makes the table readable on phones.
+  The design page has a new "On phones" section.
 - The navigation title, footer and CV file name come from a new `person.short_name` field in `profile.toml`, so a copy
   of the site needs no code changes for the name.
 

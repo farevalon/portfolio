@@ -61,6 +61,17 @@ same design.
   buttons.
 - **CV** is split into tabs, so the page stays short.
 
+## On phones
+
+Checked at 390 px wide (a typical phone); no page scrolls sideways.
+
+- The top navigation collapses into a menu button, and columns stack (Streamlit does both below 640 px).
+- Grids drop to one card per row below their `min_column_width`. The key figures stack too: two per row would
+  cut their labels off. Keep `[[highlights]]` labels short if you want them side by side.
+- The publication table uses three-line rows (`row_height=60`) and a 280 px title column, so long titles wrap
+  instead of being cut off. Swipe sideways in the table for venue, type and DOI.
+- Button rows wrap onto a second line instead of shrinking.
+
 ## Rules that keep the design reproducible
 
 - Native Streamlit elements only: no `unsafe_allow_html`, no `st.html`, no custom CSS.

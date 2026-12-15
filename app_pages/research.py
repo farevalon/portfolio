@@ -79,9 +79,10 @@ if rows:
         rows,
         hide_index=True,
         height=380,
+        row_height=60,  # room for three lines, so long titles wrap instead of being cut off on phones
         column_config={
             "Year": st.column_config.NumberColumn(format="%d", width="small"),
-            "Title": st.column_config.TextColumn(width="large"),
+            "Title": st.column_config.TextColumn(width=280),
             "DOI": st.column_config.LinkColumn(display_text=r"https://doi\.org/(.*)"),
         },
         alt=f"{len(rows)} publications matching the filters, newest first, with links to each DOI",
