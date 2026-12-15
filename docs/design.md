@@ -51,7 +51,7 @@ same design.
 ## Layout and components
 
 - **Wide layout** with **top navigation** (`st.navigation(position="top")`); each page sets its own title.
-- **Hero** on the home page: two columns (3 : 2). Left: name, headline in the primary colour, location, summary and
+- **Intro section** at the top of the home page: two columns (3 : 2). Left: name, headline in the primary colour, location, summary and
   the call-to-action row; right: the key figures as a 2 × 2 grid of bordered metrics.
 - **Cards** are bordered containers in an `st.grid` with `height="stretch"`, so cards in a row have equal height.
   Grids set a `min_column_width` (260–340 px) and drop to fewer columns on narrow screens.

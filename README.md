@@ -10,7 +10,7 @@ My personal portfolio website, built with Streamlit and deployed on Render. It s
 
 | Page | What |
 |---|---|
-| Home | Hero with value line and calls to action (get in touch, download CV), key figures, featured AI projects, research and skills at a glance |
+| Home | Intro at the top with name, headline and buttons (get in touch, download CV), key figures, featured AI projects, research and skills at a glance |
 | AI projects | [jura_bot_compact](https://github.com/farevalon/jura_bot_compact), [career_bot](https://github.com/farevalon/career_bot) and [interview_practice_app_claude](https://github.com/farevalon/interview_practice_app_claude) |
 | Research | Research projects, research software ([aq_forecasting](https://github.com/multiRH/aq_forecasting), [mrh_services](https://github.com/multiRH/mrh_services)) and publications loaded live from ORCID, with a per-year chart, type filter and title search |
 | CV | Tabs for experience, education and teaching, and skills; **PDF download** generated from the same data |

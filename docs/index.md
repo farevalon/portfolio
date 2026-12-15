@@ -11,7 +11,7 @@ This documentation explains how to copy it, restyle it and run it. The source is
 
 | Page | What it shows | Data source |
 |---|---|---|
-| Home | Hero with name, headline and calls to action (get in touch, download CV), key figures, featured AI projects, research and skills at a glance | `profile.toml` |
+| Home | Intro at the top with name, headline and buttons (get in touch, download CV), key figures, featured AI projects, research and skills at a glance | `profile.toml` |
 | AI projects | One card per repository: tagline, details, tags, code and docs links, status | `profile.toml` |
 | Research | Research projects, research software and a live publication list with a per-year chart, type filter and title search | `profile.toml` + the public ORCID API |
 | CV | Tabs for experience, education and teaching, and skills; a PDF download generated from the same data | `profile.toml` |

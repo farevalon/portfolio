@@ -27,7 +27,7 @@ are not included.
 
 #### Added
 
-- Streamlit site with five pages: home (hero with calls to action, key figures, featured projects, research and
+- Streamlit site with five pages: home (intro with name, headline and buttons, key figures, featured projects, research and
   skills at a glance), AI projects (jura_bot_compact, career_bot, interview_practice_app_claude), research (projects, research software, live ORCID
   publications with chart, type filter and title search), CV (with PDF download via ReportLab) and privacy.
 - All content in `src/portfolio/data/profile.toml`, validated on load (strict fields, https links on allow-listed
