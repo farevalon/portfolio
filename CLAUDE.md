@@ -17,6 +17,7 @@ uv run python -m pytest tests/test_app.py::test_home_page_renders   # one test
 uv run python -m pytest --cov --cov-report=term-missing
 uv run ruff check --fix . && uv run ruff format .
 uv run pre-commit run --all-files               # the same checks CI runs
+uv run --with-requirements docs/requirements.txt mkdocs build --strict   # docs, as CI and Pages build them
 ```
 
 ## Architecture
@@ -36,6 +37,12 @@ uv run pre-commit run --all-files               # the same checks CI runs
   page turns into a warning plus Scholar/ORCID links.
 - **CV PDF**: `export/cv_pdf.py` renders the same profile with ReportLab; all text goes through `xml.sax.saxutils
   .escape` because ReportLab parses markup.
+- **Docs site**: MkDocs (`readthedocs` theme) in `docs/` + `mkdocs.yml`, published to GitHub Pages by
+  `.github/workflows/pages.yml`; the API page is generated from docstrings by mkdocstrings (static, `paths: [src]`),
+  the changelog page includes `CHANGELOG.md` via snippets. Doc dependencies are pinned only in
+  `docs/requirements.txt` (not in `pyproject.toml`). Link to repo files with absolute GitHub URLs, since `--strict`
+  fails on links outside `docs/`. The user guide and design page describe `profile.toml` fields and theme values:
+  keep them in step with `data/models.py` and `.streamlit/config.toml`.
 - **Security settings** are in `.streamlit/config.toml` (shared by local and Render); production-only flags
   (`--server.fileWatcherType none`) are in `render.yaml`'s start command. A custom domain must be added to
   `server.allowedHosts`.
@@ -51,7 +58,9 @@ uv run pre-commit run --all-files               # the same checks CI runs
 - Third-party text (ORCID) is shown only in dataframe cells, never interpolated into Markdown.
 - Tests use `AppTest.from_file(<absolute path to main.py>)` and `at.switch_page("app_pages/<page>.py")`; use the
   `fake_orcid` fixture to serve `tests/fixtures/orcid_works.json`.
-- CI job names (`lint`, `test (ubuntu-latest)`, `test (windows-latest)`) are the required checks in
+- `person.short_name` feeds the navigation title, footer and CV file name (`export/cv_pdf.cv_file_name`); no personal
+  name is hard-coded outside `profile.toml` and tests.
+- CI job names (`lint`, `test (ubuntu-latest)`, `test (windows-latest)`, `docs`) are the required checks in
   `.github/rulesets/main.json`; renaming a job or matrix entry blocks merging until the ruleset is updated.
 - The pre-commit hook is installed (`uv run pre-commit install`); never bypass it with `--no-verify`.
 - `setup_project.py` is the one-off bootstrap script (excluded from ruff); not part of the app.

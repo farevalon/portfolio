@@ -1,5 +1,6 @@
 """Render the CV from the profile as a PDF (ReportLab), so the download always matches the site."""
 
+import unicodedata
 from io import BytesIO
 from xml.sax.saxutils import escape
 
@@ -10,9 +11,20 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import ListFlowable, ListItem, Paragraph, SimpleDocTemplate, Spacer
 
-from portfolio.data.models import Profile
+from portfolio.data.models import Person, Profile
 
 ACCENT = colors.HexColor("#13707f")  # the site theme's primary colour
+
+
+def cv_file_name(person: Person) -> str:
+    """Return the download name of the CV, e.g. ``CV_Fernando_Arevalo.pdf`` for "Fernando Arévalo".
+
+    Accents are dropped and anything other than letters, digits and hyphens becomes an underscore, so the name is
+    safe on every operating system.
+    """
+    ascii_name = unicodedata.normalize("NFKD", person.short_name).encode("ascii", "ignore").decode()
+    slug = "_".join("".join(ch if ch.isalnum() or ch == "-" else " " for ch in ascii_name).split())
+    return f"CV_{slug or 'download'}.pdf"
 
 
 def _styles() -> dict[str, ParagraphStyle]:

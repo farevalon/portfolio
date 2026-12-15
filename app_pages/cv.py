@@ -2,6 +2,7 @@ import streamlit as st
 
 from portfolio.data.models import Experience
 from portfolio.data.profile import load_profile
+from portfolio.export.cv_pdf import cv_file_name
 from portfolio.ui import cached
 from portfolio.ui.components import badges, skill_grid
 
@@ -24,7 +25,7 @@ with st.container(horizontal=True, vertical_alignment="center"):
     st.download_button(
         "Download CV (PDF)",
         data=cached.cv_pdf(),
-        file_name="CV_Fernando_Arevalo.pdf",
+        file_name=cv_file_name(profile.person),
         mime="application/pdf",
         icon=":material/download:",
         on_click="ignore",

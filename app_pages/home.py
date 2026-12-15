@@ -6,7 +6,7 @@ from portfolio.ui.components import cta_row, highlight_grid, project_grid, skill
 profile = load_profile()
 person = profile.person
 
-# Hero: who, what, proof and calls to action above the fold.
+# Intro section: who, what, proof and the main buttons, visible without scrolling.
 intro, figures = st.columns([3, 2], gap="large", vertical_alignment="center")
 with intro:
     st.title(person.name, anchor=False)

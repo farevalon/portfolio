@@ -25,7 +25,8 @@
         "required_status_checks": [
           { "context": "lint", "integration_id": 15368 },
           { "context": "test (ubuntu-latest)", "integration_id": 15368 },
-          { "context": "test (windows-latest)", "integration_id": 15368 }
+          { "context": "test (windows-latest)", "integration_id": 15368 },
+          { "context": "docs", "integration_id": 15368 }
         ]
       }
     }

@@ -7,6 +7,8 @@ skill group keeps one recognisable accent across pages.
 import streamlit as st
 
 from portfolio.data.models import Highlight, Link, Project, ResearchProject, SkillGroup
+from portfolio.data.profile import load_profile
+from portfolio.export.cv_pdf import cv_file_name
 from portfolio.ui import cached
 
 
@@ -31,7 +33,7 @@ def cta_row(links: tuple[Link, ...], key_prefix: str) -> None:
         st.download_button(
             "Download CV",
             data=cached.cv_pdf(),
-            file_name="CV_Fernando_Arevalo.pdf",
+            file_name=cv_file_name(load_profile().person),
             mime="application/pdf",
             icon=":material/download:",
             on_click="ignore",

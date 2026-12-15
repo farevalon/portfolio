@@ -5,11 +5,31 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Portfolio website with Streamlit and Render deployment ([#1](https://github.com/farevalon/portfolio/pull/1), not merged yet)
+### Documentation site on GitHub Pages ([#2](https://github.com/farevalon/portfolio/pull/2), not merged yet)
 
 #### Added
 
-- Streamlit site with five pages: home (hero with calls to action, key figures, featured projects, research and
+- MkDocs site with the `readthedocs` theme (`docs/`, `mkdocs.yml`): overview, a user guide for non-coders on copying,
+  restyling and deploying the portfolio, the design system (theme tokens, colours, layout, components), setup,
+  architecture with a diagram, development and an API reference generated from docstrings.
+- `.github/workflows/pages.yml` publishes it to <https://farevalon.github.io/portfolio/>; a `docs` CI job runs the
+  same `mkdocs build --strict` and is a required check in `.github/rulesets/main.json`.
+
+#### Changed
+
+- Publication titles wrap onto up to three lines instead of being cut off, which makes the table readable on phones.
+  The design page has a new "On phones" section.
+- The navigation title, footer and CV file name come from a new `person.short_name` field in `profile.toml`, so a copy
+  of the site needs no code changes for the name.
+
+**LLM usage:** 0 calls, 0 tokens, $0.00 (source: the app makes no LLM calls). Coding-assistant tokens (Claude Code)
+are not included.
+
+### Portfolio website with Streamlit and Render deployment ([#1](https://github.com/farevalon/portfolio/pull/1), merged 2026-12-15)
+
+#### Added
+
+- Streamlit site with five pages: home (intro with name, headline and buttons, key figures, featured projects, research and
   skills at a glance), AI projects (jura_bot_compact, career_bot, interview_practice_app_claude), research (projects, research software, live ORCID
   publications with chart, type filter and title search), CV (with PDF download via ReportLab) and privacy.
 - All content in `src/portfolio/data/profile.toml`, validated on load (strict fields, https links on allow-listed
