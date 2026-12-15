@@ -1,0 +1,44 @@
+# Changelog
+
+All notable changes to this project are documented here, one section per pull request.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [Unreleased]
+
+### Portfolio website with Streamlit and Render deployment (PR link added when opened, not merged yet)
+
+#### Added
+
+- Streamlit site with five pages: home (hero with calls to action, key figures, featured projects, research and
+  skills at a glance), AI projects (jura_bot_compact, career_bot, interview_practice_app_claude), research (projects, research software, live ORCID
+  publications with chart, type filter and title search), CV (with PDF download via ReportLab) and privacy.
+- All content in `src/portfolio/data/profile.toml`, validated on load (strict fields, https links on allow-listed
+  hosts only). No phone number or e-mail address on the site.
+- Security: hardened `.streamlit/config.toml` (no tracebacks for visitors, viewer toolbar, XSRF/CORS, WebSocket host
+  allow-list, 1 MB upload cap, no telemetry), validated and size-capped ORCID responses, no raw HTML.
+- Light, colourful, compact and rounded design: wide layout, smaller type scale, soft teal-tinted surfaces, large
+  corner radii, pill buttons; one accent colour and icon per project and skill group, coloured section dividers,
+  CV in tabs. Contrast checked (WCAG AA).
+- `render.yaml` blueprint for a free Render web service with health check.
+- Tests (pytest + Streamlit AppTest, network blocked): 64 tests, 99% coverage of non-UI code.
+- Ruff, pre-commit (hygiene, uv-lock, ruff, pytest) and GitHub Actions CI (lint; tests on Ubuntu and Windows).
+- Branch ruleset for `main` (`.github/rulesets/main.json`): pull requests only, with `lint`,
+  `test (ubuntu-latest)` and `test (windows-latest)` required; not yet applied (private repos need GitHub Pro).
+- `README.md`, `CLAUDE.md`, `LICENSE` (MIT), PR template.
+
+#### Changed
+
+- Dependencies trimmed to what the site uses (streamlit, requests, reportlab); pandas, matplotlib, plotly, pypdf,
+  python-docx and dotenv removed.
+
+#### Fixed
+
+- `setup_project.py` adds `.env` and other secret files to `.gitignore` before its first `git add .`.
+
+#### Removed
+
+- `.env` from version control. The first repository had it committed by the bootstrap script and was deleted; this
+  repository was started again with fresh history and `.env` gitignored.
+
+**LLM usage:** 0 calls, 0 tokens, $0.00 (source: the app makes no LLM calls). Coding-assistant tokens (Claude Code)
+are not included.

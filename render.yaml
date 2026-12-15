@@ -1,0 +1,17 @@
+# Render blueprint: dashboard → New → Blueprint → select this repository. No secrets needed.
+# The free plan sleeps after inactivity; the first visit afterwards takes about a minute to wake the service.
+services:
+  - type: web
+    name: fernando-arevalo-portfolio
+    runtime: python
+    plan: free
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install uv && uv sync --frozen --no-dev
+    startCommand: >-
+      uv run --no-dev streamlit run main.py --server.port $PORT --server.address 0.0.0.0
+      --server.headless true --server.fileWatcherType none
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8

@@ -1,0 +1,61 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+Fernando Arévalo's personal portfolio website: a multipage Streamlit app deployed on Render (`render.yaml`). It makes
+no LLM calls and needs no secrets.
+
+## Commands
+
+```bash
+uv sync                                         # install (dev tools included)
+uv run streamlit run main.py                    # run locally; add --client.showErrorDetails=full to see tracebacks
+uv run python -m pytest                         # all tests (network is blocked by tests/conftest.py)
+uv run python -m pytest tests/test_app.py::test_home_page_renders   # one test
+uv run python -m pytest --cov --cov-report=term-missing
+uv run ruff check --fix . && uv run ruff format .
+uv run pre-commit run --all-files               # the same checks CI runs
+```
+
+## Architecture
+
+- **Content is data.** Everything the site says lives in `src/portfolio/data/profile.toml`. `data/profile.py` turns
+  it into frozen dataclasses (`data/models.py`) and is strict: unknown or missing keys raise `ProfileError`, and
+  every URL must be https on a host in `ALLOWED_LINK_HOSTS` (`core/config.py`). Adding a link to a new site means
+  adding its host there. Projects, research projects and skill groups carry an accent `color` (Streamlit's named
+  colours, `ACCENT_COLORS` in `data/models.py`) and a `:material/…:` `icon`, both validated; `docs_url` is optional.
+  TOML gotcha: bare keys after an `[[array]]` table belong to that table, so top-level lists
+  live in `[credentials]`.
+- **Navigation** is in `main.py` (`st.navigation`, top position); each page is a plain script in `app_pages/` and
+  sets its own title. Pages contain layout only; logic is in `src/portfolio/`.
+- **External data**: `data/orcid.py` fetches public works from the ORCID API, keeps journal articles, conference
+  papers and book chapters with a valid DOI, and cleans every field (`core/sanitize.py`). `ui/cached.py` wraps it in
+  `st.cache_data` (24 h, fixed key; failures are not cached) and raises `PublicationsUnavailable`, which the research
+  page turns into a warning plus Scholar/ORCID links.
+- **CV PDF**: `export/cv_pdf.py` renders the same profile with ReportLab; all text goes through `xml.sax.saxutils
+  .escape` because ReportLab parses markup.
+- **Security settings** are in `.streamlit/config.toml` (shared by local and Render); production-only flags
+  (`--server.fileWatcherType none`) are in `render.yaml`'s start command. A custom domain must be added to
+  `server.allowedHosts`.
+
+## Conventions
+
+- Design: light, colourful, compact and rounded (theme in `.streamlit/config.toml`, wide layout). Cards are built in
+  `ui/components.py` and laid out with `st.grid` (equal heights via `height="stretch"`); colour comes from each
+  item's accent, not CSS. Check new icon names against Streamlit's `material_icon_names.py`.
+- Native Streamlit elements only: no `unsafe_allow_html`, no `st.html`, no external fonts (privacy: visitors'
+  browsers should contact no third party).
+- Never put a phone number or e-mail address on the site; `tests/test_profile.py` checks the profile for `@`.
+- Third-party text (ORCID) is shown only in dataframe cells, never interpolated into Markdown.
+- Tests use `AppTest.from_file(<absolute path to main.py>)` and `at.switch_page("app_pages/<page>.py")`; use the
+  `fake_orcid` fixture to serve `tests/fixtures/orcid_works.json`.
+- CI job names (`lint`, `test (ubuntu-latest)`, `test (windows-latest)`) are the required checks in
+  `.github/rulesets/main.json`; renaming a job or matrix entry blocks merging until the ruleset is updated.
+- The pre-commit hook is installed (`uv run pre-commit install`); never bypass it with `--no-verify`.
+- `setup_project.py` is the one-off bootstrap script (excluded from ruff); not part of the app.
+- `.temp/` (gitignored) is a local copy of the first repository, deleted because its history contained `.env`. It is
+  reference only: never edit it, import from it or push its history.
+- `.claude/skills/developing-with-streamlit` is a symlink into `.venv`; run `uv sync` if it is missing. Use that
+  skill for Streamlit work.

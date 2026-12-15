@@ -8,3 +8,17 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Secrets and local settings
+.env
+.streamlit/secrets.toml
+.claude/settings.local.json
+
+# Test and lint caches
+.coverage
+htmlcov/
+.pytest_cache/
+.ruff_cache/
+
+# Previous project copy (local reference only)
+.temp/

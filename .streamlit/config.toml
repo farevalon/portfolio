@@ -1,0 +1,42 @@
+# Streamlit settings for local runs and for Render. Production-only flags (no file watcher) are in render.yaml.
+
+[browser]
+gatherUsageStats = false  # no telemetry from visitors' browsers
+
+[client]
+# Visitors see a generic message instead of tracebacks; the full error still goes to the server log.
+# For local debugging: uv run streamlit run main.py --client.showErrorDetails=full
+showErrorDetails = "none"
+toolbarMode = "viewer"  # hide developer options in the app menu
+showErrorLinks = false
+
+[server]
+maxUploadSize = 1  # MB; the site has no uploads
+enableXsrfProtection = true
+enableCORS = true
+# WebSocket connections are accepted only for these hosts (DNS-rebinding protection).
+# Add your custom domain here if you set one up on Render.
+allowedHosts = ["localhost", "127.0.0.1", "*.onrender.com"]
+
+# Light, colourful, compact and rounded: one locked light theme, smaller type scale and paddings, large corner
+# radii and pill-shaped buttons. No external fonts: Streamlit's bundled ones are used, so visitors' browsers contact
+# no third party (e.g. Google Fonts). Contrast (WCAG AA needs 4.5:1): text 13.9:1 on the background, 12.9:1 on
+# cards; white button text 5.8:1; links 5.6:1.
+[theme]
+base = "light"
+primaryColor = "#13707f"
+linkColor = "#13707f"
+backgroundColor = "#fbfdfd"
+secondaryBackgroundColor = "#eef6f7"
+textColor = "#1f2d33"
+borderColor = "#d6e6e9"
+baseRadius = "large"
+buttonRadius = "full"
+baseFontSize = 14
+headingFontSizes = ["2.1rem", "1.45rem", "1.15rem", "1rem", "0.9rem", "0.85rem"]
+headingFontWeights = [700, 650, 600, 600, 600, 600]
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 700
+paddingTop = "1.25rem"
+paddingBottom = "1.5rem"
+chartCategoricalColors = ["#13707f", "#7c4dbd", "#e07a1f", "#2f6fd6", "#2e9e5b", "#c2416b"]
