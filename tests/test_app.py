@@ -62,11 +62,12 @@ def test_research_page_falls_back_when_orcid_is_down():
     assert "https://github.com/multiRH/mrh_services" in urls
 
 
-def test_research_page_lists_and_filters_publications(fake_orcid):
+def test_research_page_lists_and_filters_publications(fake_sources):
     at = run_page("app_pages/research.py")
 
     assert not at.exception
-    assert len(at.dataframe[0].value) == 3
+    assert len(at.dataframe[0].value) == 4  # 3 from ORCID plus 1 that only OpenAlex has, merged by DOI
+    assert any("166" in m.value and "h-index **8**" in m.value for m in at.markdown)  # Google Scholar figures
 
     at.text_input(key="pub_query").set_value("flood").run()
     assert len(at.dataframe[0].value) == 1
@@ -77,10 +78,30 @@ def test_research_page_lists_and_filters_publications(fake_orcid):
 
     at.text_input(key="pub_query").set_value("no such title").run()
     assert not at.dataframe
-    assert len(fake_orcid) == 1  # cached across reruns
+    hosts = [url.split("/")[2] for url in fake_sources]
+    assert sorted(hosts) == ["api.openalex.org", "pub.orcid.org", "scholar.google.com"]  # one call each, then cached
 
 
-def test_publication_titles_render_as_data_not_links(fake_orcid):
+@pytest.mark.parametrize(("down", "still_there"), [("api.openalex.org", 3), ("pub.orcid.org", 3)])
+def test_research_page_survives_one_source_failing(fake_sources, down, still_there):
+    fake_sources.failing.add(down)
+    at = run_page("app_pages/research.py")
+
+    assert not at.exception
+    assert len(at.dataframe[0].value) == still_there
+    assert any("could not be reached" in c.value for c in at.caption)
+
+
+def test_research_page_without_scholar_figures(fake_sources):
+    fake_sources.failing.add("scholar.google.com")
+    at = run_page("app_pages/research.py")
+
+    assert not at.exception
+    assert at.dataframe  # the list does not depend on Scholar
+    assert not any("h-index" in m.value for m in at.markdown)
+
+
+def test_publication_titles_render_as_data_not_links(fake_sources):
     at = run_page("app_pages/research.py")
 
     titles = list(at.dataframe[0].value["Title"])

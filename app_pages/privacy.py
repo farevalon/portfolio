@@ -12,9 +12,10 @@ This is a personal portfolio. It has no forms, accounts or uploads, and it colle
   against cross-site request forgery.
 - **Hosting.** The site runs on [Render](https://render.com). Like any web host, Render processes technical
   connection data such as your IP address to deliver the page and keep it secure.
-- **Third parties.** The publication list is loaded by the server from the public ORCID API; your browser does
-  not contact ORCID. Links to GitHub, LinkedIn, Google Scholar, ORCID and DOI pages take you to those sites,
-  whose own privacy policies apply.
+- **Third parties.** The publication list is loaded by the server from the public ORCID and OpenAlex APIs, and
+  the citation figures from my public Google Scholar profile, once a day; your browser contacts none of them.
+  Links to GitHub, LinkedIn, Google Scholar, ORCID, ResearchGate and DOI pages take you to those sites, whose own
+  privacy policies apply.
 - **Contact.** Please reach me through LinkedIn (link on the home page).
 """
     )

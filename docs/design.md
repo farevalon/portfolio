@@ -76,7 +76,7 @@ Checked at 390 px wide (a typical phone); no page scrolls sideways.
 
 - Native Streamlit elements only: no `unsafe_allow_html`, no `st.html`, no custom CSS.
 - No external fonts or scripts; Streamlit's bundled fonts are used.
-- Third-party text (ORCID) appears only in table cells, never inside Markdown, so it cannot change the formatting.
+- Third-party text (ORCID, OpenAlex) appears only in table cells, never inside Markdown, so it cannot change the formatting.
 
 ## Restyling in five minutes
 

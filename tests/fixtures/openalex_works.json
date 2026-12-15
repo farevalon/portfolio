@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "count": 5
+  },
+  "results": [
+    {
+      "doi": "https://doi.org/10.1016/j.ejrh.2026.103728",
+      "title": "A deep U-Net framework for flood hazard mapping",
+      "type": "article",
+      "publication_year": 2026,
+      "primary_location": {
+        "source": {
+          "display_name": "Journal of Hydrology: Regional Studies"
+        }
+      }
+    },
+    {
+      "doi": "https://doi.org/10.1109/CONCAPAN.2025.1",
+      "title": "Low-cost IoT air quality monitoring",
+      "type": "conference-paper",
+      "publication_year": 2025,
+      "primary_location": {
+        "source": {
+          "display_name": "2025 IEEE CONCAPAN"
+        }
+      }
+    },
+    {
+      "doi": "https://doi.org/10.1109/igarss.2026.42",
+      "title": "Remote sensing of mangrove cover",
+      "type": "conference-paper",
+      "publication_year": 2026,
+      "primary_location": {
+        "source": null
+      }
+    },
+    {
+      "doi": "https://doi.org/10.48550/arxiv.2501.00001",
+      "title": "A preprint only OpenAlex knows",
+      "type": "preprint",
+      "publication_year": 2025,
+      "primary_location": null
+    },
+    {
+      "doi": null,
+      "title": "An article without a DOI",
+      "type": "article",
+      "publication_year": 2020,
+      "primary_location": null
+    },
+    {
+      "doi": "https://doi.org/not-a-doi",
+      "title": "A record with a bad DOI",
+      "type": "article",
+      "publication_year": 2019,
+      "primary_location": null
+    }
+  ]
+}

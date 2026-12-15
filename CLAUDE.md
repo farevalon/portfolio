@@ -31,10 +31,14 @@ uv run --with-requirements docs/requirements.txt mkdocs build --strict   # docs,
   live in `[credentials]`.
 - **Navigation** is in `main.py` (`st.navigation`, top position); each page is a plain script in `app_pages/` and
   sets its own title. Pages contain layout only; logic is in `src/portfolio/`.
-- **External data**: `data/orcid.py` fetches public works from the ORCID API, keeps journal articles, conference
-  papers and book chapters with a valid DOI, and cleans every field (`core/sanitize.py`). `ui/cached.py` wraps it in
-  `st.cache_data` (24 h, fixed key; failures are not cached) and raises `PublicationsUnavailable`, which the research
-  page turns into a warning plus Scholar/ORCID links.
+- **External data**: `data/orcid.py` and `data/openalex.py` fetch public works by ORCID iD, keep journal articles,
+  conference papers and book chapters with a valid DOI, and clean every field (`core/sanitize.py`);
+  `openalex.merge` combines them by DOI (ORCID wins, OpenAlex fills missing venue/year and adds DOIs). `data/scholar.py`
+  reads only citations, h-index and i10-index from one Google Scholar profile page (robots.txt allows profile pages,
+  not `cstart=` paging; never add paging or search). ResearchGate is never fetched (CAPTCHA). `ui/cached.py` caches
+  each source separately (24 h, fixed key): ORCID/OpenAlex failures are not cached, and `publications()` raises
+  `PublicationsUnavailable` only if both fail, otherwise returns the failed source names for a caption; Scholar
+  failures are cached as `None` so a blocked Scholar is asked at most once a day.
 - **CV PDF**: `export/cv_pdf.py` renders the same profile with ReportLab; all text goes through `xml.sax.saxutils
   .escape` because ReportLab parses markup.
 - **Docs site**: MkDocs (`readthedocs` theme) in `docs/` + `mkdocs.yml`, published to GitHub Pages by
@@ -55,9 +59,10 @@ uv run --with-requirements docs/requirements.txt mkdocs build --strict   # docs,
 - Native Streamlit elements only: no `unsafe_allow_html`, no `st.html`, no external fonts (privacy: visitors'
   browsers should contact no third party).
 - Never put a phone number or e-mail address on the site; `tests/test_profile.py` checks the profile for `@`.
-- Third-party text (ORCID) is shown only in dataframe cells, never interpolated into Markdown.
+- Third-party text (ORCID, OpenAlex) is shown only in dataframe cells, never interpolated into Markdown.
 - Tests use `AppTest.from_file(<absolute path to main.py>)` and `at.switch_page("app_pages/<page>.py")`; use the
-  `fake_orcid` fixture to serve `tests/fixtures/orcid_works.json`.
+  `fake_sources` fixture, which serves the ORCID, OpenAlex and Scholar fixtures by URL (add a host to
+  `fake_sources.failing` to make that source fail).
 - `person.short_name` feeds the navigation title, footer and CV file name (`export/cv_pdf.cv_file_name`); no personal
   name is hard-coded outside `profile.toml` and tests.
 - CI job names (`lint`, `test (ubuntu-latest)`, `test (windows-latest)`, `docs`) are the required checks in

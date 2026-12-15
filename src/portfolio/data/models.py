@@ -16,6 +16,7 @@ class Person:
     location: str
     orcid_id: str
     summary: str
+    scholar_id: str = ""  # optional: the user= value of the Google Scholar profile URL, for citation figures
 
 
 @dataclass(frozen=True)
@@ -130,3 +131,12 @@ class Publication:
     kind: str
     doi: str
     url: str
+
+
+@dataclass(frozen=True)
+class ScholarMetrics:
+    """Citation figures from a public Google Scholar profile (all years)."""
+
+    citations: int
+    h_index: int
+    i10_index: int

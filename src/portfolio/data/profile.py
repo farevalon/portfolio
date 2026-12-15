@@ -22,6 +22,7 @@ from portfolio.data.models import (
     Teaching,
     Training,
 )
+from portfolio.data.scholar import SCHOLAR_ID
 
 PROFILE_FILE = "profile.toml"
 MATERIAL_ICON = re.compile(r"^:material/[a-z0-9_]+:$")
@@ -79,6 +80,8 @@ def parse_profile(raw: dict[str, Any]) -> Profile:
         recognition=_string_list(credentials, "recognition"),
         languages=_build_list(Language, raw, "languages"),
     )
+    if profile.person.scholar_id and not SCHOLAR_ID.match(profile.person.scholar_id):
+        raise ProfileError("person.scholar_id: expected the 12-character user= value of the Scholar profile URL")
     urls = [link.url for link in profile.links]
     for project in profile.projects:
         if project.category not in ("ai", "research"):

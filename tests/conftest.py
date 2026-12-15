@@ -23,6 +23,10 @@ class FakeResponse:
     def json(self) -> object:
         return json.loads(self.content)
 
+    @property
+    def text(self) -> str:
+        return self.content.decode("utf-8", errors="replace")
+
 
 @pytest.fixture(autouse=True)
 def _no_network(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -39,13 +43,40 @@ def orcid_payload() -> dict:
 
 
 @pytest.fixture
-def fake_orcid(monkeypatch: pytest.MonkeyPatch, orcid_payload: dict) -> list[str]:
-    """Serve the fixture for ORCID calls; returns the list of requested URLs."""
-    calls: list[str] = []
+def openalex_payload() -> dict:
+    return json.loads((FIXTURES / "openalex_works.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture
+def scholar_page() -> str:
+    return (FIXTURES / "scholar_profile.html").read_text(encoding="utf-8")
+
+
+@pytest.fixture
+def fake_sources(monkeypatch: pytest.MonkeyPatch, orcid_payload: dict, openalex_payload: dict, scholar_page: str):
+    """Serve the fixtures for ORCID, OpenAlex and Google Scholar by URL; returns the list of requested URLs.
+
+    Put a source's host in ``fake_sources.failing`` to make its calls fail.
+    """
+
+    class Calls(list):
+        failing: set[str]
+
+    calls = Calls()
+    calls.failing = set()
 
     def get(url: str, **kwargs: object) -> FakeResponse:
         calls.append(url)
-        return FakeResponse(orcid_payload)
+        host = url.split("/")[2]
+        if host in calls.failing:
+            raise requests.ConnectionError(f"{host} is down in this test")
+        if host == "pub.orcid.org":
+            return FakeResponse(orcid_payload)
+        if host == "api.openalex.org":
+            return FakeResponse(openalex_payload)
+        if host == "scholar.google.com":
+            return FakeResponse(content=scholar_page.encode())
+        raise AssertionError(f"unexpected request: {url}")
 
     monkeypatch.setattr(requests, "get", get)
     return calls

@@ -5,6 +5,25 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Publications from ORCID, OpenAlex and Google Scholar (PR link added when opened, not merged yet)
+
+#### Added
+
+- OpenAlex as a second publication source (`data/openalex.py`), merged with ORCID by DOI: it adds works ORCID is
+  missing and fills in missing venues (live: 41 publications instead of 38).
+- Google Scholar citation figures (citations, h-index, i10-index) on the research page, read from one public profile
+  page (`data/scholar.py`, new optional `person.scholar_id`). Scholar entries have no DOIs and are not merged.
+- ResearchGate profile link (`www.researchgate.net` added to the link allow-list). ResearchGate is not read: it
+  blocks automated requests with a CAPTCHA.
+
+#### Changed
+
+- Each source is cached and fails on its own; the research page names a source that could not be reached. The
+  privacy page lists OpenAlex and Google Scholar.
+
+**LLM usage:** 0 calls, 0 tokens, $0.00 (source: the app makes no LLM calls). Coding-assistant tokens (Claude Code)
+are not included.
+
 ### Documentation site on GitHub Pages ([#2](https://github.com/farevalon/portfolio/pull/2), not merged yet)
 
 #### Added

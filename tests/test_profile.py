@@ -60,6 +60,20 @@ def test_disallowed_links_are_rejected(raw_profile, url):
         parse_profile(raw)
 
 
+@pytest.mark.parametrize("scholar_id", ["abc", "s_1IWIMAAAAJ&cstart=100", "https://scholar.google.com/x"])
+def test_bad_scholar_id_is_rejected(raw_profile, scholar_id):
+    raw = copy.deepcopy(raw_profile)
+    raw["person"]["scholar_id"] = scholar_id
+    with pytest.raises(ProfileError, match="scholar_id"):
+        parse_profile(raw)
+
+
+def test_scholar_id_is_optional(raw_profile):
+    raw = copy.deepcopy(raw_profile)
+    del raw["person"]["scholar_id"]
+    assert parse_profile(raw).person.scholar_id == ""
+
+
 def test_bad_category_is_rejected(raw_profile):
     raw = copy.deepcopy(raw_profile)
     raw["projects"][0]["category"] = "hobby"

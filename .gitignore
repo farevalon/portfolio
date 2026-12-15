@@ -25,3 +25,6 @@ site/
 
 # Previous project copy (local reference only)
 .temp/
+
+# Local working copies of other projects (e.g. the MR-HUB website redesign)
+.tmp/
