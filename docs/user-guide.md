@@ -22,7 +22,7 @@ brackets. Text in `"""triple quotes"""` may span several lines.
 | `[[links]]` | One block per profile link: `label`, `url`, `icon`. A link labelled `LinkedIn` becomes the **Get in touch** button |
 | `[[highlights]]` | Key figures on the home page: `label`, `value` (e.g. `"10+"`), `icon` |
 | `[[projects]]` | One block per repository: `name`, `category` (`"ai"` for the AI projects page, `"research"` for research software), `status`, `tagline` (one sentence), `summary`, `tags`, `repo_url`, optional `docs_url`, `icon`, `color` |
-| `[[research_projects]]` | `name`, `role`, `period`, `summary`, `icon`, `color` |
+| `[[research_projects]]` | `name`, `role`, `period`, `summary`, `icon`, `color`, optional `url` (the project's or research group's website) |
 | `[[experience]]` | `role`, `organization`, `period`, `bullets`, optional `context`. Newest first; the first five appear as cards |
 | `[[teaching]]`, `[[education]]` | `role` or `degree`, `organization` or `institution`, `period` |
 | `[[training]]` | `name`, `provider`, `period`, `bullets`. The first one appears as "Currently" on the home page |

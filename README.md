@@ -54,8 +54,9 @@ uv run --with-requirements docs/requirements.txt mkdocs serve   # docs at http:/
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs four jobs: `lint` (all
 hooks except pytest), `test (ubuntu-latest)`, `test (windows-latest)` and `docs` (`mkdocs build --strict`). The ruleset in
 [`.github/rulesets/main.json`](.github/rulesets/main.json) makes `main` accept changes only through pull requests
-with all four checks green (and blocks force pushes and deletion). Apply it once (needs a public repository or
-GitHub Pro):
+with all four checks green (and blocks force pushes and deletion). It is active on this repository as
+`protect-main`. In a fork, create it once (needs a public repository or GitHub Pro); running the command again
+would add a second ruleset, so change an existing one under **Settings → Rules → Rulesets** instead:
 
 ```bash
 gh api -X POST repos/farevalon/portfolio/rulesets --input .github/rulesets/main.json
