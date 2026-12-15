@@ -1,0 +1,4 @@
+# Documentation build: used by CI, GitHub Pages and locally (uv run --with-requirements docs/requirements.txt ...).
+mkdocs>=1.6,<2
+mkdocstrings[python]>=0.29
+pymdown-extensions>=10.14

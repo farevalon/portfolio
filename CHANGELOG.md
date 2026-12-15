@@ -5,6 +5,24 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Documentation site on GitHub Pages (PR link added when opened, not merged yet)
+
+#### Added
+
+- MkDocs site with the `readthedocs` theme (`docs/`, `mkdocs.yml`): overview, a user guide for non-coders on copying,
+  restyling and deploying the portfolio, the design system (theme tokens, colours, layout, components), setup,
+  architecture with a diagram, development and an API reference generated from docstrings.
+- `.github/workflows/pages.yml` publishes it to <https://farevalon.github.io/portfolio/>; a `docs` CI job runs the
+  same `mkdocs build --strict`.
+
+#### Changed
+
+- The navigation title, footer and CV file name come from a new `person.short_name` field in `profile.toml`, so a copy
+  of the site needs no code changes for the name.
+
+**LLM usage:** 0 calls, 0 tokens, $0.00 (source: the app makes no LLM calls). Coding-assistant tokens (Claude Code)
+are not included.
+
 ### Portfolio website with Streamlit and Render deployment ([#1](https://github.com/farevalon/portfolio/pull/1), not merged yet)
 
 #### Added

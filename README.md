@@ -3,6 +3,7 @@
 [![CI](https://github.com/farevalon/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/farevalon/portfolio/actions/workflows/ci.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue?logo=python&logoColor=white)](pyproject.toml)
 [![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io)
+[![Docs](https://github.com/farevalon/portfolio/actions/workflows/pages.yml/badge.svg)](https://farevalon.github.io/portfolio/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 My personal portfolio website, built with Streamlit and deployed on Render. It shows:
@@ -14,6 +15,10 @@ My personal portfolio website, built with Streamlit and deployed on Render. It s
 | Research | Research projects, research software ([aq_forecasting](https://github.com/multiRH/aq_forecasting), [mrh_services](https://github.com/multiRH/mrh_services)) and publications loaded live from ORCID, with a per-year chart, type filter and title search |
 | CV | Tabs for experience, education and teaching, and skills; **PDF download** generated from the same data |
 | Privacy | What the site processes and which services it uses |
+
+**Documentation:** [farevalon.github.io/portfolio](https://farevalon.github.io/portfolio/) explains how to copy
+this portfolio, restyle it and deploy it, including a step-by-step [user guide](https://farevalon.github.io/portfolio/user-guide/)
+and the [design system](https://farevalon.github.io/portfolio/design/).
 
 ## For non-developers (short version)
 
@@ -41,12 +46,13 @@ uv run streamlit run main.py --client.showErrorDetails=full   # show tracebacks 
 uv run python -m pytest                  # tests: no network needed
 uv run pre-commit install                # run the checks on every commit
 uv run pre-commit run --all-files        # the same checks CI runs
+uv run --with-requirements docs/requirements.txt mkdocs serve   # docs at http://127.0.0.1:8000
 ```
 
 ## Pull requests
 
 CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the pre-commit hooks in three jobs: `lint` (all
-hooks except pytest), `test (ubuntu-latest)` and `test (windows-latest)`. The ruleset in
+hooks except pytest), `test (ubuntu-latest)` and `test (windows-latest)`, plus `docs` (`mkdocs build --strict`). The ruleset in
 [`.github/rulesets/main.json`](.github/rulesets/main.json) makes `main` accept changes only through pull requests
 with all three checks green (and blocks force pushes and deletion). Apply it once (needs a public repository or
 GitHub Pro):
@@ -86,6 +92,7 @@ src/portfolio/
   export/                   cv_pdf.py (CV as PDF with ReportLab)
   ui/                       components.py (cards, link rows), cached.py (cached ORCID + PDF)
 tests/                      pytest + Streamlit AppTest, network blocked; fixtures/ holds an ORCID sample
+docs/ + mkdocs.yml          documentation site (MkDocs, readthedocs theme), published on GitHub Pages
 .streamlit/config.toml      security settings and theme
 render.yaml                 Render blueprint
 setup_project.py            one-off script that bootstrapped the repository
@@ -94,3 +101,4 @@ setup_project.py            one-off script that bootstrapped the repository
 ## License
 
 Code: [MIT](LICENSE). The personal content in `profile.toml` (CV, texts) is mine; please don't reuse it as your own.
+To build your own portfolio from this code, follow the [user guide](https://farevalon.github.io/portfolio/user-guide/).

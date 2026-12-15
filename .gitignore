@@ -20,5 +20,8 @@ htmlcov/
 .pytest_cache/
 .ruff_cache/
 
+# Built documentation (mkdocs build)
+site/
+
 # Previous project copy (local reference only)
 .temp/

@@ -2,13 +2,17 @@
 
 import streamlit as st
 
+from portfolio.data.profile import load_profile
+
+person = load_profile().person
+
 st.set_page_config(page_icon=":material/person:", layout="wide")
 
 page = st.navigation(
     [
         st.Page(
             "app_pages/home.py",
-            title="Fernando Arévalo",
+            title=person.short_name,
             icon=":material/home:",
             default=True,
             help="Who I am, what I work on and where to find me.",
@@ -44,4 +48,4 @@ page = st.navigation(
 page.run()
 
 st.space("medium")
-st.caption("© 2026 Fernando Arévalo · Built with Streamlit · No tracking, no ads.")
+st.caption(f"© 2026 {person.short_name} · Built with Streamlit · No tracking, no ads.")

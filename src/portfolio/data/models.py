@@ -10,7 +10,8 @@ ACCENT_COLORS: frozenset[str] = frozenset({"red", "orange", "yellow", "blue", "g
 
 @dataclass(frozen=True)
 class Person:
-    name: str
+    name: str  # full name with titles, e.g. on the home page and the CV
+    short_name: str  # used for the navigation, the footer and the CV file name
     headline: str
     location: str
     orcid_id: str

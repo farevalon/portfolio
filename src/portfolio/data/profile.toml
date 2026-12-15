@@ -5,6 +5,7 @@
 
 [person]
 name = "Dr. Fernando Arévalo"
+short_name = "Fernando Arévalo"
 headline = "Data scientist · AI engineering · Applied research"
 location = "Dortmund, Germany"
 orcid_id = "0000-0001-8664-2626"
