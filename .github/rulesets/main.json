@@ -1,5 +1,5 @@
 {
-  "name": "main",
+  "name": "protect-main",
   "target": "branch",
   "enforcement": "active",
   "conditions": {

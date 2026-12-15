@@ -60,6 +60,7 @@ def test_research_page_falls_back_when_orcid_is_down():
     urls = {b.proto.url for b in at.link_button}
     assert "https://github.com/multiRH/aq_forecasting" in urls
     assert "https://github.com/multiRH/mrh_services" in urls
+    assert "https://multirh.github.io/MR-HUB/" in urls  # research group website on the project card
 
 
 def test_research_page_lists_and_filters_publications(fake_orcid):
