@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Portfolio website with Streamlit and Render deployment (PR link added when opened, not merged yet)
+### Portfolio website with Streamlit and Render deployment ([#1](https://github.com/farevalon/portfolio/pull/1), not merged yet)
 
 #### Added
 
