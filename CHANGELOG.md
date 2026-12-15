@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Documentation site on GitHub Pages (PR link added when opened, not merged yet)
+### Documentation site on GitHub Pages ([#2](https://github.com/farevalon/portfolio/pull/2), not merged yet)
 
 #### Added
 
@@ -25,7 +25,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 **LLM usage:** 0 calls, 0 tokens, $0.00 (source: the app makes no LLM calls). Coding-assistant tokens (Claude Code)
 are not included.
 
-### Portfolio website with Streamlit and Render deployment ([#1](https://github.com/farevalon/portfolio/pull/1), not merged yet)
+### Portfolio website with Streamlit and Render deployment ([#1](https://github.com/farevalon/portfolio/pull/1), merged 2026-12-15)
 
 #### Added
 
