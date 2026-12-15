@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Publications from ORCID, OpenAlex and Google Scholar (PR link added when opened, not merged yet)
+### Publications from ORCID, OpenAlex and Google Scholar ([#4](https://github.com/farevalon/portfolio/pull/4), not merged yet)
 
 #### Added
 
