@@ -13,7 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   restyling and deploying the portfolio, the design system (theme tokens, colours, layout, components), setup,
   architecture with a diagram, development and an API reference generated from docstrings.
 - `.github/workflows/pages.yml` publishes it to <https://farevalon.github.io/portfolio/>; a `docs` CI job runs the
-  same `mkdocs build --strict`.
+  same `mkdocs build --strict` and is a required check in `.github/rulesets/main.json`.
 
 #### Changed
 

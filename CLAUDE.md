@@ -60,7 +60,7 @@ uv run --with-requirements docs/requirements.txt mkdocs build --strict   # docs,
   `fake_orcid` fixture to serve `tests/fixtures/orcid_works.json`.
 - `person.short_name` feeds the navigation title, footer and CV file name (`export/cv_pdf.cv_file_name`); no personal
   name is hard-coded outside `profile.toml` and tests.
-- CI job names (`lint`, `test (ubuntu-latest)`, `test (windows-latest)`; `docs` is not required yet) are the required checks in
+- CI job names (`lint`, `test (ubuntu-latest)`, `test (windows-latest)`, `docs`) are the required checks in
   `.github/rulesets/main.json`; renaming a job or matrix entry blocks merging until the ruleset is updated.
 - The pre-commit hook is installed (`uv run pre-commit install`); never bypass it with `--no-verify`.
 - `setup_project.py` is the one-off bootstrap script (excluded from ruff); not part of the app.

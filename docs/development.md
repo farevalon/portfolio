@@ -34,7 +34,7 @@ jobs:
 | `test (ubuntu-latest)`, `test (windows-latest)` | pytest with coverage |
 | `docs` | `mkdocs build --strict` |
 
-`.github/rulesets/main.json` makes `lint` and both `test` jobs required for merging into `main`. Renaming a job
+`.github/rulesets/main.json` makes all four jobs required for merging into `main`. Renaming a job
 blocks merging until the ruleset is updated. Apply the ruleset once with:
 
 ```bash

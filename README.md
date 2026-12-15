@@ -51,10 +51,10 @@ uv run --with-requirements docs/requirements.txt mkdocs serve   # docs at http:/
 
 ## Pull requests
 
-CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs the pre-commit hooks in three jobs: `lint` (all
-hooks except pytest), `test (ubuntu-latest)` and `test (windows-latest)`, plus `docs` (`mkdocs build --strict`). The ruleset in
+CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs four jobs: `lint` (all
+hooks except pytest), `test (ubuntu-latest)`, `test (windows-latest)` and `docs` (`mkdocs build --strict`). The ruleset in
 [`.github/rulesets/main.json`](.github/rulesets/main.json) makes `main` accept changes only through pull requests
-with all three checks green (and blocks force pushes and deletion). Apply it once (needs a public repository or
+with all four checks green (and blocks force pushes and deletion). Apply it once (needs a public repository or
 GitHub Pro):
 
 ```bash
