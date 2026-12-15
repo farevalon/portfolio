@@ -68,6 +68,11 @@ def main() -> None:
     # `uv init` also creates the git repo (its default is --vcs git).
     run("uv", "init")
 
+    # `uv init`'s .gitignore does not cover secrets, and step 2 runs `git add .`:
+    # ignore them first so a local .env is never committed.
+    with open(".gitignore", "a", encoding="utf-8") as gitignore:
+        gitignore.write("\n# Secrets and local settings\n.env\n.streamlit/secrets.toml\n.claude/settings.local.json\n")
+
     # `uv add` updates pyproject.toml and uv.lock and installs into .venv,
     # so a separate `uv sync` is not needed.
     run("uv", "add", *DEPENDENCIES)

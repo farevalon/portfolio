@@ -1,0 +1,348 @@
+# Portfolio content: everything the site shows about Fernando, in one place.
+# Edit this file to change the site; no code changes needed. Every URL must be https and on a host listed in
+# ALLOWED_LINK_HOSTS (src/portfolio/core/config.py), or the app refuses to start (see tests/test_profile.py).
+# Deliberately left out: phone number and e-mail address (the site is public; contact goes through LinkedIn).
+
+[person]
+name = "Dr. Fernando Arévalo"
+headline = "Data scientist · AI engineering · Applied research"
+location = "Dortmund, Germany"
+orcid_id = "0000-0001-8664-2626"
+summary = """\
+Data scientist with a PhD from TU Berlin and an electrical engineering background. More than 10 years in AI and \
+data science and 17+ years in project management. My focus is deep learning, time-series forecasting, data \
+engineering and MLOps: 40+ international publications and years of leading applied, interdisciplinary research \
+projects. I am currently training in AI engineering, building LLM-based applications and AI agents."""
+
+[[links]]
+label = "LinkedIn"
+url = "https://www.linkedin.com/in/fernando-ar%C3%A9valo-b4677938/"
+icon = ":material/work:"
+
+[[links]]
+label = "GitHub"
+url = "https://github.com/farevalon"
+icon = ":material/code:"
+
+[[links]]
+label = "Google Scholar"
+url = "https://scholar.google.com/citations?user=s_1IWIMAAAAJ&hl=en"
+icon = ":material/school:"
+
+[[links]]
+label = "ORCID"
+url = "https://orcid.org/0000-0001-8664-2626"
+icon = ":material/badge:"
+
+[[highlights]]
+label = "Years in AI and data science"
+value = "10+"
+icon = ":material/psychology:"
+
+[[highlights]]
+label = "Years in project management"
+value = "17+"
+icon = ":material/groups:"
+
+[[highlights]]
+label = "International publications"
+value = "40+"
+icon = ":material/menu_book:"
+
+[[highlights]]
+label = "Theses supervised"
+value = "14"
+icon = ":material/school:"
+
+# ---------------------------------------------------------------------------------------------------------------
+# Projects. category "ai" → Projects page; "research" → Research page.
+# ---------------------------------------------------------------------------------------------------------------
+
+[[projects]]
+name = "Jura Bot Compact"
+category = "ai"
+status = "Work in progress"
+repo_url = "https://github.com/farevalon/jura_bot_compact"
+docs_url = "https://farevalon.github.io/jura_bot_compact/"
+summary = """\
+A legal research assistant for German anti-discrimination law (AGG). Describe a case and it lists the most \
+similar case notes and AGG sections, then assesses the case with advanced RAG (query translation, metadata \
+filters, hybrid BM25 and vector search fused with Reciprocal Rank Fusion), tool calling (document search, deadline \
+and compensation calculators) and numbered citations. Personal data can be pseudonymized before anything reaches \
+a model."""
+tags = ["LangChain", "OpenRouter", "Advanced RAG", "Tool calling", "Streamlit", "Render"]
+tagline = "Advanced-RAG legal assistant for German anti-discrimination law, with tool calling and citations."
+icon = ":material/gavel:"
+color = "violet"
+
+[[projects]]
+name = "Career Consultant Bot"
+category = "ai"
+status = "Active"
+repo_url = "https://github.com/farevalon/career_bot"
+docs_url = "https://farevalon.github.io/career_bot/"
+summary = """\
+Career advice grounded in the World Economic Forum Future of Jobs Report 2025 and live job-market data (LinkedIn, \
+StepStone, Bundesagentur für Arbeit). It extracts a profile from a CV, analyses the job market, projects strategic \
+paths and drafts a personal development plan; a career chat answers follow-up questions with cited sources."""
+tags = ["LangChain", "Chroma", "Hybrid search", "Tool calling", "Streamlit", "OpenRouter"]
+tagline = "Career advice grounded in the WEF Future of Jobs Report 2025 and live job-market data."
+icon = ":material/trending_up:"
+color = "blue"
+
+[[projects]]
+name = "Interview Practice App"
+category = "ai"
+status = "Active"
+repo_url = "https://github.com/farevalon/interview_practice_app_claude"
+tagline = "Mock interviews with a LangGraph agent, gap-focused feedback and an ATS-checked tailored CV."
+summary = """\
+Prepares jobseekers for a specific interview. From the job description, CV and motivation letter it generates \
+practice questions about the candidate's gaps, assesses each answer and suggests an improved one; an AI \
+interviewer (a LangGraph agent) runs a mock interview, probes key competencies and asks follow-ups. Embeddings \
+score role alignment, and the CV and letter are tailored to the job with an ATS check, without inventing facts."""
+tags = ["LangGraph", "AI agents", "Structured outputs", "Embeddings", "OpenRouter", "Streamlit"]
+icon = ":material/record_voice_over:"
+color = "orange"
+
+[[projects]]
+name = "aq_forecasting"
+category = "research"
+status = "Work in progress"
+repo_url = "https://github.com/multiRH/aq_forecasting"
+docs_url = "https://multirh.github.io/aq_forecasting/"
+summary = """\
+Multi-step CO2 forecasting for indoor air-quality monitoring stations. From a station's readings (CO2, \
+temperature, humidity, VOC), an LSTM model per station forecasts the next CO2 values, so a room can be ventilated \
+before the air gets stale. Hyperparameter search with Optuna; runs and models are tracked in MLflow and the chosen \
+model is published to the platform."""
+tags = ["Time series", "LSTM", "Optuna", "MLflow", "MLOps"]
+tagline = "One LSTM per monitoring station forecasts indoor CO2, so rooms are ventilated in time."
+icon = ":material/air:"
+color = "green"
+
+[[projects]]
+name = "mrh_services"
+category = "research"
+status = "Work in progress"
+repo_url = "https://github.com/multiRH/mrh_services"
+docs_url = "https://multirh.github.io/mrh_services/"
+summary = """\
+The shared platform of the multiRH projects on one Linux VM: an MQTTS broker and multi-project ingestion for \
+monitoring stations, TimescaleDB, an MLflow model registry, scheduled forecasting with the champion models, a \
+FastAPI forecast API with API keys and rate limits, Grafana dashboards, and Caddy with automatic HTTPS and daily \
+backups."""
+tags = ["IoT", "MQTT", "TimescaleDB", "MLflow", "FastAPI", "Grafana", "Docker"]
+tagline = "Self-hosted IoT platform: MQTTS ingestion, TimescaleDB, MLflow, forecast API and Grafana."
+icon = ":material/hub:"
+color = "primary"
+
+[[research_projects]]
+name = "Bergischer Hochwasserschutz 4.0 (KI.NRW)"
+role = "Data scientist / researcher, Wupperverband"
+period = "10/2023 – 09/2026"
+icon = ":material/flood:"
+color = "blue"
+summary = """\
+Flood protection with AI: data-engineering pipelines for time series from 97 sensors and geodata, deep-learning \
+models for 6-hour flood forecasts, and MLOps for running them."""
+
+[[research_projects]]
+name = "Environmental monitoring – El Salvador"
+role = "Project lead / researcher"
+period = "10/2022 – present"
+icon = ":material/eco:"
+color = "green"
+summary = """\
+Low-cost IoT systems for monitoring air quality, noise, soil CO2, water and weather, with GIS mapping and \
+forecasting, developed with partners in El Salvador."""
+
+# ---------------------------------------------------------------------------------------------------------------
+# CV
+# ---------------------------------------------------------------------------------------------------------------
+
+[[experience]]
+role = "Data scientist"
+organization = "Wupperverband"
+period = "10/2023 – 09/2026"
+context = "KI.NRW research project “Bergischer Hochwasserschutz 4.0”"
+bullets = [
+    "Requirements analysis, workshops and design of data and AI architectures.",
+    "Data-engineering pipelines for time series from 97 sensors and for geodata.",
+    "Development and validation of deep-learning models for 6-hour flood forecasts.",
+    "MLOps, scientific publications and supervision of a thesis.",
+]
+
+[[experience]]
+role = "Senior consultant data science & IoT"
+organization = "adesso SE"
+period = "02/2023 – 09/2023"
+bullets = [
+    "IIoT architectures, agile projects, requirements and feasibility analyses.",
+    "Sub-project lead and presentations to top management.",
+]
+
+[[experience]]
+role = "Data science consultant IoT"
+organization = "adesso SE"
+period = "08/2021 – 01/2023"
+bullets = [
+    "Python-based preprocessing of sensor data in Azure.",
+    "Requirements and feasibility analyses, agile project work.",
+]
+
+[[experience]]
+role = "Research associate (team lead)"
+organization = "South Westphalia University of Applied Sciences"
+period = "08/2019 – 07/2021"
+context = "BMBF research project “WiTraPres”"
+bullets = [
+    "Led a team of four developing automation technology, machine learning and an AR assistant.",
+    "Research on knowledge transfer and internalization using FMEA and augmented reality.",
+    "Scientific publications and supervision of 5 theses.",
+]
+
+[[experience]]
+role = "Research associate (lab engineer)"
+organization = "South Westphalia University of Applied Sciences"
+period = "01/2016 – 07/2019"
+bullets = [
+    "Lab management and teaching in automation technology.",
+    "Supervised labs and seminars in automation and industrial communication.",
+    "Scientific publications and supervision of 8 theses.",
+]
+
+[[experience]]
+role = "Project engineer, anti-collision systems"
+organization = "iSAM AG"
+period = "05/2015 – 11/2015"
+bullets = []
+
+[[experience]]
+role = "Project engineer, emergency power systems"
+organization = "MTU Friedrichshafen"
+period = "12/2012 – 11/2014"
+bullets = []
+
+[[experience]]
+role = "Project engineer / project manager, paper mill"
+organization = "Kimberly-Clark (El Salvador)"
+period = "07/2008 – 06/2010"
+bullets = []
+
+[[experience]]
+role = "Thermography technician, high-voltage systems"
+organization = "ETESAL (El Salvador)"
+period = "03/2008 – 06/2008"
+bullets = []
+
+[[experience]]
+role = "Operations manager, hydroelectric power plants"
+organization = "CECSA (El Salvador)"
+period = "12/2005 – 02/2008"
+bullets = []
+
+[[teaching]]
+role = "Lecturer, cloud computing for data science"
+organization = "University of El Salvador"
+period = "04/2026 – 06/2026"
+
+[[teaching]]
+role = "Lecturer, networking and automation technology"
+organization = "University of El Salvador"
+period = "04/2025 – 06/2025"
+
+[[education]]
+degree = "PhD in machine learning, deep learning and knowledge transfer"
+institution = "TU Berlin"
+period = "01/2016 – 10/2025"
+
+[[education]]
+degree = "M.Sc. Systems Engineering and Engineering Management"
+institution = "South Westphalia University of Applied Sciences"
+period = "08/2010 – 06/2012"
+
+[[education]]
+degree = "Electrical engineer (Ingeniero Electricista)"
+institution = "University of El Salvador"
+period = "01/1998 – 07/2005"
+
+[[training]]
+name = "AI Engineering"
+provider = "Turing College"
+period = "11/2026 – 02/2027"
+bullets = [
+    "Foundations and development of LLM-based applications and chatbots.",
+    "Development and deployment of AI agents.",
+    "Hands-on AI engineering project.",
+]
+
+[[skills]]
+area = "Data science & AI"
+icon = ":material/insights:"
+color = "blue"
+items = [
+    "Machine learning", "Deep learning", "Predictive modelling", "Time-series analysis and forecasting",
+    "Geodata", "Fault detection", "Model validation",
+]
+
+[[skills]]
+area = "AI engineering"
+icon = ":material/smart_toy:"
+color = "violet"
+items = ["LLM applications", "RAG", "Tool calling and agents", "LangChain", "OpenRouter", "Streamlit"]
+
+[[skills]]
+area = "Programming & ML"
+icon = ":material/code:"
+color = "orange"
+items = ["Python", "pandas", "PyTorch", "scikit-learn", "Git", "ArcGIS (basics)"]
+
+[[skills]]
+area = "Data engineering & MLOps"
+icon = ":material/database:"
+color = "primary"
+items = ["Data pipelines", "MLOps", "MLflow", "Data processing"]
+
+[[skills]]
+area = "IoT"
+icon = ":material/sensors:"
+color = "green"
+items = [
+    "IoT and IIoT architectures", "IoT measuring stations", "Sensor data", "Hydrological data",
+    "Environmental monitoring",
+]
+
+[[skills]]
+area = "Project management"
+icon = ":material/task_alt:"
+color = "red"
+items = [
+    "Team and sub-project lead", "Agile methods, Scrum", "Requirements analysis", "Feasibility analysis",
+]
+
+[credentials]
+certifications = [
+    "Professional Scrum Master I (PSM I)",
+    "Professional Scrum Product Owner I (PSPO I)",
+    "IREB Certified Professional for Requirements Engineering (CPRE)",
+    "ISA Certified Control Systems Technician I (CCST I)",
+]
+
+recognition = [
+    "IEEE Senior Member",
+    "Journal reviewer, e.g. IEEE TASE, IEEE Access, Elsevier",
+    "DAAD master's scholarship (2010) and DAAD prize (2012)",
+]
+
+[[languages]]
+name = "Spanish"
+level = "Native"
+
+[[languages]]
+name = "German"
+level = "Business fluent"
+
+[[languages]]
+name = "English"
+level = "Business fluent"

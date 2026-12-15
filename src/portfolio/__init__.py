@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from portfolio!")
+"""Portfolio website of Dr. Fernando Arévalo (Streamlit). Run with ``uv run streamlit run main.py``."""

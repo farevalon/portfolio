@@ -1,0 +1,70 @@
+{
+  "group": [
+    {
+      "external-ids": {"external-id": [{"external-id-type": "doi", "external-id-value": "10.1016/j.ejrh.2026.103728"}]},
+      "work-summary": [
+        {
+          "type": "journal-article",
+          "title": {"title": {"value": "A deep U-Net framework for flood hazard mapping"}},
+          "journal-title": {"value": "Journal of Hydrology: Regional Studies"},
+          "publication-date": {"year": {"value": "2026"}}
+        }
+      ]
+    },
+    {
+      "external-ids": {"external-id": []},
+      "work-summary": [
+        {
+          "type": "conference-paper",
+          "title": {"title": {"value": "Low-cost IoT air quality   monitoring"}},
+          "journal-title": {"value": "IEEE CONCAPAN"},
+          "publication-date": {"year": {"value": "2025"}},
+          "external-ids": {"external-id": [{"external-id-type": "DOI", "external-id-value": "10.1109/CONCAPAN.2025.1"}]}
+        }
+      ]
+    },
+    {
+      "work-summary": [
+        {
+          "type": "book-chapter",
+          "title": {"title": {"value": "Estimation of land surface temperature [click](javascript:alert(1))"}},
+          "journal-title": null,
+          "publication-date": {"year": {"value": "2024"}},
+          "external-ids": {"external-id": [{"external-id-type": "doi", "external-id-value": "10.1007/978-3-031-61440-8_6"}]}
+        }
+      ]
+    },
+    {
+      "work-summary": [
+        {
+          "type": "preprint",
+          "title": {"title": {"value": "A preprint that duplicates a paper"}},
+          "publication-date": {"year": {"value": "2022"}},
+          "external-ids": {"external-id": [{"external-id-type": "doi", "external-id-value": "10.48550/ARXIV.2212.12092"}]}
+        }
+      ]
+    },
+    {
+      "work-summary": [
+        {
+          "type": "journal-article",
+          "title": {"title": {"value": "An old record without a DOI"}},
+          "publication-date": {"year": {"value": "1994"}},
+          "external-ids": {"external-id": [{"external-id-type": "wosuid", "external-id-value": "WOS:1"}]}
+        }
+      ]
+    },
+    {
+      "work-summary": [
+        {
+          "type": "journal-article",
+          "title": {"title": {"value": "A record with a bad DOI"}},
+          "publication-date": {"year": {"value": "not a year"}},
+          "external-ids": {"external-id": [{"external-id-type": "doi", "external-id-value": "javascript:alert(1)"}]}
+        }
+      ]
+    },
+    {"work-summary": []},
+    "not even an object"
+  ]
+}
