@@ -5,7 +5,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
-### Research group website on the research page (PR link added when opened, not merged yet)
+### Research group website on the research page ([#3](https://github.com/farevalon/portfolio/pull/3), not merged yet)
 
 #### Added
 
