@@ -13,7 +13,7 @@ This documentation explains how to copy it, restyle it and run it. The source is
 |---|---|---|
 | Home | Intro at the top with name, headline and buttons (get in touch, download CV), key figures, featured AI projects, research and skills at a glance | `profile.toml` |
 | AI projects | One card per repository: tagline, details, tags, code and docs links, status | `profile.toml` |
-| Research | Research projects, research software and a live publication list with a per-year chart, type filter and title search | `profile.toml` + the public ORCID API |
+| Research | Research projects, research software and a live publication list with a per-year chart, type filter and title search | `profile.toml` + ORCID, OpenAlex and Google Scholar |
 | CV | Tabs for experience, education and teaching, and skills; a PDF download generated from the same data | `profile.toml` |
 | Privacy | What the site processes and which services it uses | the page script |
 

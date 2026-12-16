@@ -40,11 +40,11 @@ def test_parse_works_rejects_unexpected_shapes(payload):
         parse_works(payload)
 
 
-def test_fetch_publications_calls_public_api(fake_orcid):
+def test_fetch_publications_calls_public_api(fake_sources):
     pubs = fetch_publications("0000-0001-8664-2626")
 
     assert len(pubs) == 3
-    assert fake_orcid == ["https://pub.orcid.org/v3.0/0000-0001-8664-2626/works"]
+    assert fake_sources == ["https://pub.orcid.org/v3.0/0000-0001-8664-2626/works"]
 
 
 @pytest.mark.parametrize("bad_id", ["", "0000-0001-8664", "../../etc/passwd", "0000-0001-8664-262Y"])

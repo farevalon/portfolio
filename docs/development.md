@@ -14,7 +14,8 @@ uv run pre-commit run --all-files                                    # the same 
 ## Tests
 
 - `tests/conftest.py` blocks the network for every test (`requests.get` raises) and clears Streamlit's caches.
-  The `fake_orcid` fixture serves `tests/fixtures/orcid_works.json` instead of the ORCID API.
+  The `fake_sources` fixture serves the ORCID, OpenAlex and Google Scholar fixtures by URL; add a host to
+  `fake_sources.failing` to test that source being down.
 - `tests/test_app.py` runs every page end to end with `AppTest.from_file(<absolute path to main.py>)` and
   `at.switch_page("app_pages/<page>.py")`.
 - `tests/test_profile.py` loads the real `profile.toml` through the validator and checks the failure paths (unknown

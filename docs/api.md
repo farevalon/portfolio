@@ -12,6 +12,10 @@ Generated from the docstrings in `src/portfolio/`.
 
 ::: portfolio.data.orcid
 
+::: portfolio.data.openalex
+
+::: portfolio.data.scholar
+
 ::: portfolio.core.sanitize
 
 ::: portfolio.core.config

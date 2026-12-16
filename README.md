@@ -12,7 +12,7 @@ My personal portfolio website, built with Streamlit and deployed on Render. It s
 |---|---|
 | Home | Intro at the top with name, headline and buttons (get in touch, download CV), key figures, featured AI projects, research and skills at a glance |
 | AI projects | [jura_bot_compact](https://github.com/farevalon/jura_bot_compact), [career_bot](https://github.com/farevalon/career_bot) and [interview_practice_app_claude](https://github.com/farevalon/interview_practice_app_claude) |
-| Research | Research projects, research software ([aq_forecasting](https://github.com/multiRH/aq_forecasting), [mrh_services](https://github.com/multiRH/mrh_services)) and publications loaded live from ORCID, with a per-year chart, type filter and title search |
+| Research | Research projects, research software ([aq_forecasting](https://github.com/multiRH/aq_forecasting), [mrh_services](https://github.com/multiRH/mrh_services)) and publications merged live from ORCID and OpenAlex, with Google Scholar citation figures, a per-year chart, type filter and title search |
 | CV | Tabs for experience, education and teaching, and skills; **PDF download** generated from the same data |
 | Privacy | What the site processes and which services it uses |
 
@@ -26,11 +26,12 @@ and the [design system](https://farevalon.github.io/portfolio/design/).
    Edit it on GitHub (pencil icon) and commit.
 2. Each project and skill group has an accent `color` (red, orange, yellow, blue, green, violet, gray or primary)
    and a Material `icon` such as `:material/gavel:` ([icon list](https://fonts.google.com/icons)); `docs_url` is
-   optional. Links must start with `https://` and point to an allowed site (GitHub, LinkedIn, Google Scholar, ORCID, DOI, the
+   optional. Links must start with `https://` and point to an allowed site (GitHub, LinkedIn, Google Scholar, ORCID, ResearchGate, DOI, the
    project docs). Otherwise the checks fail and nothing is deployed.
 3. Render redeploys the site automatically a few minutes after the change reaches `main`.
-4. The publication list updates itself from [ORCID](https://orcid.org/0000-0001-8664-2626) once a day; add new
-   papers there.
+4. The publication list updates itself once a day from [ORCID](https://orcid.org/0000-0001-8664-2626) and
+   [OpenAlex](https://openalex.org), merged by DOI; add new papers on ORCID. Citation figures come from Google
+   Scholar (`scholar_id` in `profile.toml`).
 5. The CV PDF is regenerated from the same file, so site and PDF always match.
 
 **Privacy and cost:** no tracking, no cookies beyond Streamlit's technically necessary XSRF cookie, no external
@@ -75,9 +76,10 @@ gh api -X POST repos/farevalon/portfolio/rulesets --input .github/rulesets/main.
 - **No secrets, no user input stored.** The only input is a title search box (≤ 100 characters, filtered in memory).
 - **Allow-listed links.** Every link in `profile.toml` must be https on an allowed host (`core/config.py`); the
   loader rejects anything else, and the tests run that check on every commit.
-- **External data is data.** ORCID results are validated (ORCID iD format, DOI pattern, size cap, timeout),
-  cleaned and shown only in table cells; DOI links are always rebuilt as `https://doi.org/…`. ORCID is called by the
-  server, cached for 24 h with a fixed key, so visitors can't trigger calls for other iDs.
+- **External data is data.** ORCID and OpenAlex results are validated (ORCID iD format, DOI pattern, size cap,
+  timeout), cleaned and shown only in table cells; DOI links are always rebuilt as `https://doi.org/…`. From Google
+  Scholar only three integers are read. Every source is called by the server, cached for 24 h with a fixed key, so
+  visitors can't trigger calls for other ids. ResearchGate is linked but never read: it blocks automated requests.
 - **No raw HTML.** Pages use native Streamlit elements only; the PDF escapes all text before ReportLab parses it.
 - **Hardened Streamlit config.** Tracebacks hidden from visitors, developer menu hidden, XSRF and CORS protection on,
   WebSocket host allow-list, uploads capped at 1 MB, usage statistics off, no file watcher in production.
@@ -89,10 +91,11 @@ main.py                     entry point: page navigation and footer
 app_pages/                  one script per page (home, projects, research, cv, privacy)
 src/portfolio/
   core/                     config.py (settings, link allow-list), sanitize.py (text cleaning, URL checks)
-  data/                     profile.toml (all content), profile.py (loader + validation), models.py, orcid.py
+  data/                     profile.toml (all content), profile.py (loader + validation), models.py, orcid.py,
+                            openalex.py (works + merge by DOI), scholar.py (citation figures)
   export/                   cv_pdf.py (CV as PDF with ReportLab)
-  ui/                       components.py (cards, link rows), cached.py (cached ORCID + PDF)
-tests/                      pytest + Streamlit AppTest, network blocked; fixtures/ holds an ORCID sample
+  ui/                       components.py (cards, link rows), cached.py (cached sources + PDF)
+tests/                      pytest + Streamlit AppTest, network blocked; fixtures/ holds ORCID, OpenAlex and Scholar samples
 docs/ + mkdocs.yml          documentation site (MkDocs, readthedocs theme), published on GitHub Pages
 .streamlit/config.toml      security settings and theme
 render.yaml                 Render blueprint

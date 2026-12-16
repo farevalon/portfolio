@@ -18,7 +18,7 @@ brackets. Text in `"""triple quotes"""` may span several lines.
 
 | Section | What to put there |
 |---|---|
-| `[person]` | `name` (shown on the home page and the CV), `short_name` (navigation, footer, CV file name), `headline`, `location`, `orcid_id`, `summary` |
+| `[person]` | `name` (shown on the home page and the CV), `short_name` (navigation, footer, CV file name), `headline`, `location`, `orcid_id`, `summary`, optional `scholar_id` (the `user=` value in your Google Scholar profile URL, for citation figures) |
 | `[[links]]` | One block per profile link: `label`, `url`, `icon`. A link labelled `LinkedIn` becomes the **Get in touch** button |
 | `[[highlights]]` | Key figures on the home page: `label`, `value` (e.g. `"10+"`), `icon` |
 | `[[projects]]` | One block per repository: `name`, `category` (`"ai"` for the AI projects page, `"research"` for research software), `status`, `tagline` (one sentence), `summary`, `tags`, `repo_url`, optional `docs_url`, `icon`, `color` |
@@ -37,11 +37,13 @@ Rules the site checks every time:
 - **Icons** look like `:material/gavel:`. Pick names from [Google's Material Symbols](https://fonts.google.com/icons)
   and write them in lowercase with underscores (`rocket_launch`).
 - **Colours** are one of `red`, `orange`, `yellow`, `blue`, `green`, `violet`, `gray` or `primary` (the theme colour).
-- **Links** must start with `https://` and point to an allowed site: GitHub, LinkedIn, Google Scholar, ORCID, DOI, and
+- **Links** must start with `https://` and point to an allowed site: GitHub, LinkedIn, Google Scholar, ORCID, ResearchGate, DOI, and
   the GitHub Pages docs listed in `src/portfolio/core/config.py`. To link to another site, add its host name (e.g.
   `"yourname.github.io"`) to `ALLOWED_LINK_HOSTS` in that file.
-- **Publications** come from your ORCID record (`orcid_id`), refreshed once a day. Add papers on
-  [orcid.org](https://orcid.org) instead of in this file. No ORCID? The research page then shows a short notice instead
+- **Publications** come from your ORCID record (`orcid_id`) and from [OpenAlex](https://openalex.org), which finds
+  papers linked to your ORCID iD, refreshed once a day. Add papers on [orcid.org](https://orcid.org) instead of in this
+  file. With a `scholar_id`, the research page also shows your Google Scholar citations and h-index. ResearchGate can
+  only be linked: it does not allow automated access. No ORCID? The research page then shows a short notice instead
   of the list.
 - **Never add a phone number or e-mail address.** The site is public; contact goes through LinkedIn. The tests reject
   an `@` in the file.
@@ -88,7 +90,8 @@ The free plan sleeps after about 15 minutes without visitors; the next visit the
 
 ## Privacy and cost
 
-- **Cost:** nothing on Render's free plan. The site calls only the free, public ORCID API.
+- **Cost:** nothing on Render's free plan. The site calls only free, public sources: ORCID, OpenAlex and your Google
+  Scholar profile page.
 - **Visitors:** no analytics, no advertising, no external fonts, and one technically necessary cookie. The privacy page
   says so; adapt it if you add anything.
 - **You:** everything in `profile.toml` is public once you commit it, even in a private repository that you later make
@@ -101,9 +104,14 @@ Open the failed run and read the last lines. `ProfileError` names the field or l
 `link not allowed (https and an allowed host required)` or `projects[2]: ... unexpected keyword argument`. Fix that
 line in `profile.toml` and commit again.
 
-**The research page says "The publication list could not be loaded from ORCID right now".**
-ORCID could not be reached or the `orcid_id` is wrong. The rest of the site still works; the list comes back by
-itself once ORCID answers.
+**The research page says "The publication list could not be loaded from ORCID or OpenAlex right now".**
+Neither source could be reached, or the `orcid_id` is wrong. The rest of the site still works; the list comes back by
+itself once a source answers. If only one source is down, the list still appears with a short note under it.
+
+**The citation figures are missing.**
+Google Scholar sometimes blocks servers it doesn't know (it answers with "too many requests"). The site then leaves
+the figures out and tries again the next day. Check that `scholar_id` is the 12-character `user=` value of your
+profile URL.
 
 **My change is not on the site.**
 Render needs a few minutes to rebuild. Check the service's **Events** tab on Render; a failed build there shows the

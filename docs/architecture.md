@@ -8,7 +8,11 @@ flowchart LR
     toml["data/profile.toml<br/>all content"] --> loader["data/profile.py<br/>load + validate"]
     loader --> models["data/models.py<br/>frozen dataclasses"]
     orcidapi[("ORCID public API")] --> orcid["data/orcid.py<br/>fetch + clean"]
+    oaapi[("OpenAlex API")] --> openalex["data/openalex.py<br/>fetch + clean + merge"]
+    gs[("Google Scholar profile")] --> scholar["data/scholar.py<br/>citation figures"]
     orcid --> cached["ui/cached.py<br/>st.cache_data"]
+    openalex --> cached
+    scholar --> cached
     models --> pdf["export/cv_pdf.py<br/>ReportLab"]
     pdf --> cached
     models --> pages
@@ -25,10 +29,11 @@ main.py                     entry point: page navigation and footer
 app_pages/                  one script per page (home, projects, research, cv, privacy)
 src/portfolio/
   core/                     config.py (settings, link allow-list), sanitize.py (text cleaning, URL checks)
-  data/                     profile.toml (all content), profile.py (loader + validation), models.py, orcid.py
+  data/                     profile.toml (all content), profile.py (loader + validation), models.py, orcid.py,
+                            openalex.py (works + merge by DOI), scholar.py (citation figures)
   export/                   cv_pdf.py (CV as PDF with ReportLab)
-  ui/                       components.py (cards, link rows), cached.py (cached ORCID + PDF)
-tests/                      pytest + Streamlit AppTest, network blocked; fixtures/ holds an ORCID sample
+  ui/                       components.py (cards, link rows), cached.py (cached sources + PDF)
+tests/                      pytest + Streamlit AppTest, network blocked; fixtures/ holds ORCID, OpenAlex and Scholar samples
 docs/ + mkdocs.yml          this documentation (GitHub Pages)
 .streamlit/config.toml      security settings and theme
 render.yaml                 Render blueprint
@@ -45,11 +50,25 @@ TOML detail: bare keys after an `[[array]]` table belong to that table, which is
 
 ## External data
 
-`data/orcid.py` calls the public ORCID API from the server, never from the visitor's browser. It validates the
-ORCID iD, caps the response size and time, keeps journal articles, conference papers and book chapters with a valid
-DOI, and cleans every field with `core/sanitize.py`. `ui/cached.py` caches the result for 24 hours under a fixed key
-(the iD comes from `profile.toml`, never from a visitor), and failures are not cached. When ORCID fails, the research
-page shows a warning and the rest of the site works.
+Every source is called by the server, never from the visitor's browser, and cached for 24 hours under a fixed key
+(the ids come from `profile.toml`, never from a visitor).
+
+| Source | Module | What it contributes |
+|---|---|---|
+| ORCID public API | `data/orcid.py` | The publication list: journal articles, conference papers and book chapters with a valid DOI |
+| OpenAlex | `data/openalex.py` | Works ORCID is missing and venues ORCID lacks; `merge()` combines both by DOI, ORCID entries win |
+| Google Scholar | `data/scholar.py` | Citations, h-index and i10-index, read from one profile page |
+| ResearchGate | none | Only a link: it answers automated requests with a CAPTCHA |
+
+Both publication sources validate the ORCID iD, cap the response size and time, and clean every field with
+`core/sanitize.py`. Each source fails on its own: when ORCID or OpenAlex is down, the page shows the other one's
+works and a note; when both are down, it shows a warning and the rest of the site works. Failures of these two are
+not cached, so the next visit tries again.
+
+Google Scholar has no API. Its robots.txt allows profile pages (`/citations?user=…`) but not paging (`cstart=`), so
+the server reads only the first page, once a day, and takes only the three numbers in the citation box. Scholar entries
+carry no DOIs, so they are not merged into the list. A Scholar failure (it answers bots with HTTP 429) is cached like a
+result, so a blocked Scholar is asked at most once a day.
 
 ## CV PDF
 

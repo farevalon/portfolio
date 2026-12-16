@@ -23,23 +23,32 @@ project_grid(profile.projects_in("research"), detailed=True, columns=2)
 
 st.header("Publications", divider="violet", anchor=False)
 with st.container(horizontal=True, gap="small", vertical_alignment="center"):
-    for label in ("Google Scholar", "ORCID"):
+    for label in ("Google Scholar", "ORCID", "ResearchGate"):
         if label in links:
             st.link_button(label, links[label].url, icon=links[label].icon)
 badges(profile.recognition, "violet")
 
+metrics = cached.scholar_metrics()
+if metrics:
+    st.markdown(
+        f":material/format_quote: **{metrics.citations:,}** citations · h-index **{metrics.h_index}** · "
+        f"i10-index **{metrics.i10_index}** on Google Scholar"
+    )
+
 try:
-    publications = cached.publications()
+    publications, failed_sources = cached.publications()
 except PublicationsUnavailable:
     st.warning(
-        "The publication list could not be loaded from ORCID right now. "
-        "Please see Google Scholar or ORCID (links above).",
+        "The publication list could not be loaded from ORCID or OpenAlex right now. "
+        "Please see Google Scholar, ORCID or ResearchGate (links above).",
         icon=":material/cloud_off:",
     )
     st.stop()
 
+if failed_sources:
+    st.caption(f":material/cloud_off: {' and '.join(failed_sources)} could not be reached; the list may be incomplete.")
 if not publications:
-    st.info("No publications found on ORCID.", icon=":material/info:")
+    st.info("No publications found on ORCID or OpenAlex.", icon=":material/info:")
     st.stop()
 
 per_year = Counter(p.year for p in publications if p.year)
@@ -90,4 +99,7 @@ if rows:
     )
 else:
     st.caption("No publications match the filters.")
-st.caption("Loaded from ORCID and refreshed daily. Google Scholar lists all works, including preprints.")
+st.caption(
+    "Merged from ORCID and OpenAlex by DOI and refreshed daily; citation figures from Google Scholar. "
+    "Google Scholar and ResearchGate also list preprints and other works."
+)

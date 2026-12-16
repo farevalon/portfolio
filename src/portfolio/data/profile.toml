@@ -9,6 +9,7 @@ short_name = "Fernando Arévalo"
 headline = "Data scientist · AI engineering · Applied research"
 location = "Dortmund, Germany"
 orcid_id = "0000-0001-8664-2626"
+scholar_id = "s_1IWIMAAAAJ"  # Google Scholar profile, for the citation figures on the research page
 summary = """\
 Data scientist with a PhD from TU Berlin and an electrical engineering background. More than 10 years in AI and \
 data science and 17+ years in project management. My focus is deep learning, time-series forecasting, data \
@@ -34,6 +35,11 @@ icon = ":material/school:"
 label = "ORCID"
 url = "https://orcid.org/0000-0001-8664-2626"
 icon = ":material/badge:"
+
+[[links]]
+label = "ResearchGate"
+url = "https://www.researchgate.net/profile/Fernando-Arevalo-4"
+icon = ":material/hub:"
 
 [[highlights]]
 label = "Years in AI and data science"
