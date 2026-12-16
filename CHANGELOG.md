@@ -24,7 +24,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 **LLM usage:** 0 calls, 0 tokens, $0.00 (source: the app makes no LLM calls). Coding-assistant tokens (Claude Code)
 are not included.
 
-### Documentation site on GitHub Pages ([#2](https://github.com/farevalon/portfolio/pull/2), not merged yet)
+### Research group website on the research page ([#3](https://github.com/farevalon/portfolio/pull/3), merged 2026-12-15)
+
+#### Added
+
+- Research projects take an optional `url`, checked against the link allow-list like every other link, and their
+  card shows a **Website** button. The El Salvador environmental-monitoring project links to the
+  [Multi-Research-Hub (MR-HUB)](https://multirh.github.io/MR-HUB/) research group.
+
+#### Changed
+
+- The ruleset file is named `protect-main`, like the ruleset active on GitHub, and the README and docs say the
+  `gh api` command is a one-time step for forks (running it again adds a second ruleset).
+
+**LLM usage:** 0 calls, 0 tokens, $0.00 (source: the app makes no LLM calls). Coding-assistant tokens (Claude Code)
+are not included.
+
+### Documentation site on GitHub Pages ([#2](https://github.com/farevalon/portfolio/pull/2), merged 2026-12-15)
 
 #### Added
 

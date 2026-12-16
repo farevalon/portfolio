@@ -55,6 +55,7 @@ class ResearchProject:
     summary: str
     icon: str
     color: AccentColor
+    url: str = ""  # optional: the project's or research group's website
 
 
 @dataclass(frozen=True)

@@ -36,7 +36,8 @@ jobs:
 | `docs` | `mkdocs build --strict` |
 
 `.github/rulesets/main.json` makes all four jobs required for merging into `main`. Renaming a job
-blocks merging until the ruleset is updated. Apply the ruleset once with:
+blocks merging until the ruleset is updated. In a fork, create the `protect-main` ruleset once with the command
+below; running it again adds a second ruleset, so change an existing one under **Settings → Rules → Rulesets**:
 
 ```bash
 gh api -X POST repos/<owner>/<repo>/rulesets --input .github/rulesets/main.json

@@ -74,6 +74,19 @@ def test_scholar_id_is_optional(raw_profile):
     assert parse_profile(raw).person.scholar_id == ""
 
 
+def test_research_project_website_is_checked(raw_profile):
+    raw = copy.deepcopy(raw_profile)
+    raw["research_projects"][0]["url"] = "https://evil.example.com/"
+    with pytest.raises(ProfileError, match="link not allowed"):
+        parse_profile(raw)
+
+
+def test_research_project_url_is_optional():
+    urls = [p.url for p in load_profile().research_projects]
+    assert "" in urls  # a project without a website
+    assert "https://multirh.github.io/MR-HUB/" in urls
+
+
 def test_bad_category_is_rejected(raw_profile):
     raw = copy.deepcopy(raw_profile)
     raw["projects"][0]["category"] = "hobby"

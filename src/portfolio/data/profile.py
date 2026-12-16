@@ -87,6 +87,7 @@ def parse_profile(raw: dict[str, Any]) -> Profile:
         if project.category not in ("ai", "research"):
             raise ProfileError(f"project {project.name!r}: category must be 'ai' or 'research'")
         urls += [project.repo_url, *([project.docs_url] if project.docs_url else [])]
+    urls += [project.url for project in profile.research_projects if project.url]
     for item in (*profile.projects, *profile.research_projects, *profile.skills, *profile.highlights):
         name = getattr(item, "name", None) or getattr(item, "area", None) or getattr(item, "label", "")
         if hasattr(item, "color") and item.color not in ACCENT_COLORS:

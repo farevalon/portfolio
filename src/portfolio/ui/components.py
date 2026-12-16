@@ -81,11 +81,14 @@ def project_grid(projects: tuple[Project, ...], detailed: bool = False, columns:
 
 
 def research_project_card(project: ResearchProject) -> None:
-    """A research project as a compact card with a coloured title."""
+    """A research project as a compact card with a coloured title and, if set, a link to its website."""
     with st.container(border=True, height="stretch", gap="small"):
         st.subheader(f":{project.color}[{project.name}]", icon=project.icon, anchor=False)
         st.caption(f"{project.role} · {project.period}")
         st.markdown(project.summary)
+        if project.url:
+            st.space("stretch")
+            st.link_button("Website", project.url, icon=":material/language:")
 
 
 def skill_grid(skills: tuple[SkillGroup, ...]) -> None:

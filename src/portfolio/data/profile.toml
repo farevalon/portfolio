@@ -162,7 +162,8 @@ icon = ":material/eco:"
 color = "green"
 summary = """\
 Low-cost IoT systems for monitoring air quality, noise, soil CO2, water and weather, with GIS mapping and \
-forecasting, developed with partners in El Salvador."""
+forecasting, developed with partners in El Salvador as a member of the Multi-Research-Hub (MR-HUB) research group."""
+url = "https://multirh.github.io/MR-HUB/"
 
 # ---------------------------------------------------------------------------------------------------------------
 # CV
